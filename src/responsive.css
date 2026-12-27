@@ -1,0 +1,4 @@
+.WholeSite{
+    display: flex;
+    flex-direction: column;
+}

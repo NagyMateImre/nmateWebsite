@@ -14,17 +14,21 @@
   --color-white: var(--white-color);
   --color-black: var(--black-color);
   --color-disable: var(--disable-color);
+  --color-purple: var(--purple-color)
 }
 
 :root {
+  --white-color: #EAEAEA;
+  --black-color: #000000;
   --primary-color: #E6E6E6;
   --secondary-color: #6B8F71;
   --text-color: #696969;
   --box-fill-color: #DEDEDE;
   --nav-text-color: #DDFBDC;
-  --white-color: #EAEAEA;
-  --black-color: #000000;
   --disable-color: #474747;
+  --purple-color: #6E00B3;
+
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
