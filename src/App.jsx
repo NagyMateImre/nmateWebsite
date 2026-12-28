@@ -5,6 +5,32 @@ import Navbar from "./components/Navbar";
 import "./responsive.css";
 import AnimatedContent from "./components/AnimatedContent";
 import SnowFlake from "./components/snowFlake";
+import { useState } from "react";
+
+
+function MobileNav() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(!open)}
+        aria-label="Menü"
+        className="fixed top-4 left-4 z-50 text-2xl text-white md:hidden"
+      >
+        {open ? "✕" : "☰"}
+      </button>
+
+      <aside
+        className={`relative z-10 w-64 h-full shrink-0 overflow-y-auto transition-transform max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:bg-black max-md:pt-16 mt-2 ${
+          open ? "max-md:translate-x-0" : "max-md:-translate-x-full"
+        }`}
+      >
+        <Navbar />
+      </aside>
+    </>
+  );
+}
 
 export default function App() {
   return (
@@ -22,11 +48,7 @@ export default function App() {
       <div className="fixed inset-0 pointer-events-none">
         <SnowFlake />
       </div>
-
-      <aside className="relative z-10 w-64 h-full shrink-0 overflow-y-auto">
-        <Navbar />
-      </aside>
-
+      <MobileNav/>
       <main className="relative z-10 flex-1 overflow-y-auto">
         <Routes>
           <Route path="/" element={<Landingpage />} />
